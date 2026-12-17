@@ -1,0 +1,63 @@
+# created-by: snow-app-init; template=nextjs; ref=templates-v1; commit=0f0d5d3ddd72e295c379f8d7e38041539ddae798
+version: 2
+
+runtime: node
+
+# Where the app deploys. `snow app init` and Snowsight Workspaces fill these in
+# from your account's defaults when they create the project. `name` is upper case.
+name: SUPPORT_WORKBENCH
+database: COWORK_CX_DB
+schema: APP
+query_warehouse: COWORK_CX_WH
+
+# Display metadata. Replace all three for the app you build.
+label: 'サポート対応ワークベンチ'
+description: 問い合わせの優先順、顧客の状況、対応手順を 1 画面にまとめ、返信と記録を連続して行う CX 担当者向けの作業台。
+icon: public/icon.svg
+
+# Serverless only: the path Snowflake checks to decide whether a new version is
+# ready. Each check gives up after about 100 ms, so it points at
+# app/status/route.ts, which answers without doing any work. Without it, Snowflake
+# checks `/`, which fails once the home page waits on a query. Other compute
+# ignores it.
+health_check: /status
+
+install:
+  commands:
+    - ["npm", "ci", "--include=dev"]
+
+build:
+  commands:
+    - ["npm", "run", "build"]
+    # For standalone mode
+    - ["cp", "-r", ".next/static", ".next/standalone/.next/static"]
+    - ["cp", "-r", "public", ".next/standalone/public"]
+    # Standalone includes its own node_modules. Drop the root copy, the links into it
+    # under .next/node_modules, and the build cache in .next/cache.
+    - ["rm", "-rf", "node_modules", ".next/node_modules", ".next/cache"]
+
+run:
+  command: ["node", ".next/standalone/server.js"]
+
+# Not uploaded. Each entry is a file or directory name, matched at any depth.
+ignore:
+  - node_modules
+  - .next
+  - .git
+  - .env*
+  - snowflake.log
+
+# Secrets read via snowflake.secrets (lib/snowflake.ts) must be declared here so
+# the SPCS runtime mounts them under /secrets/<name>/. Map a logical `name` to an
+# existing Snowflake SECRET object. `secrets:` (and `environment_variables:`) are
+# TOP-LEVEL keys — siblings of install/run at column 0. Do NOT nest them under
+# `run:`. Uncomment when the app uses secrets. See README → Secrets.
+# secrets:
+#   - name: SOME_API_KEY
+#     secret: DB.SCHEMA.API_KEY
+#   - name: SOME_USER_PASS
+#     secret: DB.SCHEMA.API_KEY_2
+#
+# environment_variables:
+#   - name: LOG_LEVEL
+#     value: "INFO"

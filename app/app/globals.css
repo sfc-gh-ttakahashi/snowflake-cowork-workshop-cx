@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* dark: utilities follow the .dark class set by components/theme-provider.tsx */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * 配色: 「作業台」。紙のような地色にインクの文字、深い青緑を 1 色だけ使う。
+ * 状態色は意味（急ぎ・期限・完了）にだけ使い、装飾には使わない。
+ */
+
+@layer base {
+  :root {
+    --brand: #0e5f5b;
+
+    --background: #f4f1ea;
+    --foreground: #1f2330;
+    --card: #fbfaf6;
+    --card-foreground: #1f2330;
+    --popover: #fbfaf6;
+    --popover-foreground: #1f2330;
+
+    --primary: #0e5f5b;
+    --primary-foreground: #ffffff;
+    --secondary: #ebe7dd;
+    --secondary-foreground: #1f2330;
+    --muted: #efebe2;
+    --muted-foreground: #5f5d55;
+    --accent: #e3ece9;
+    --accent-foreground: #0e3f3c;
+    --destructive: #b23a2a;
+    --destructive-foreground: #ffffff;
+    --border: #dcd6c8;
+    --input: #cbc4b4;
+    --ring: #0e5f5b;
+    --radius: 0.5rem;
+
+    --success: #2e6e4a;
+    --warning: #8f5400;
+
+    --chart-1: #0e5f5b;
+    --chart-2: #c2703d;
+    --chart-3: #6b5b95;
+    --chart-4: #2e6e4a;
+    --chart-5: #b23a2a;
+    --chart-grid: #e4dfd3;
+    --chart-axis: #6b6a63;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-brand: var(--brand);
+  --font-sans: 'Noto Sans JP Variable', ui-sans-serif, system-ui, -apple-system, 'Hiragino Sans', 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  .dark {
+    --brand: #5cc1b8;
+    --background: #15171b;
+    --foreground: #ece7db;
+    --card: #1c1f25;
+    --card-foreground: #ece7db;
+    --popover: #20242b;
+    --popover-foreground: #ece7db;
+    --primary: #5cc1b8;
+    --primary-foreground: #0f1a19;
+    --secondary: #23272e;
+    --secondary-foreground: #ece7db;
+    --muted: #1f2228;
+    --muted-foreground: #a3a093;
+    --accent: #20302e;
+    --accent-foreground: #cfe9e4;
+    --destructive: #f07767;
+    --destructive-foreground: #15171b;
+    --border: #2d3138;
+    --input: #3a3f48;
+    --ring: #5cc1b8;
+    --success: #6ccb93;
+    --warning: #e8b04e;
+    --chart-2: #e09a68;
+    --chart-3: #a99ad6;
+    --chart-4: #6ccb93;
+    --chart-5: #f07767;
+    --chart-grid: #272b32;
+    --chart-axis: #8f9189;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    -webkit-font-smoothing: antialiased;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* 動き: 初回に 1 度だけ立ち上げる。reduced-motion では切る。 */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@utility animate-rise {
+  animation: rise 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@utility animate-grow-x {
+  animation: grow-x 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-grow-x {
+    animation: none;
+  }
+}

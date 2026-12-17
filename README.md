@@ -81,7 +81,9 @@ industries/cx/
   questions.md                   # CoWork で試す質問と答えの目安
   semantic_view_answer.sql       # Part 1 の正解例
   search_answer.sql              # Part 2 の一括実行（labs から生成）
+  app_schema.sql                 # app/ が書き込むテーブル（COWORK_CX_DB.APP）
 demo/README.md                   # 講師デモの手順
+app/                             # 講師デモ用の App Runtime アプリ（サポート対応ワークベンチ。app/README.md）
 scripts/                         # データと Notebook の生成スクリプト
 tests/                           # 生成スクリプトのテストと、アカウントでの通し実行
 ```
