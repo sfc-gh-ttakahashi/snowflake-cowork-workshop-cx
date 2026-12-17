@@ -19,3 +19,14 @@ Snowflake CoWork ハンズオン（CX 版）の資材。受講者は Snowsight �
 - Semantic View のディメンション名は、元の列名と揃える（別名にすると Cortex Analyst が元の列名で SQL を作り、エラーになった。製造業版での事例）
 - `inquiries` から `customers` への結合経路は 1 本にする（`inquiries` から `orders` への関係を足すと、`orders` 経由の経路ができ、地域別・会員ランク別の集計がエラーになる）
 - 埋め込みモデルを変えたら、setup.sql の `CORTEX-MODEL-ROLE-*` の付与も変える（Model RBAC が有効なトライアルでは、付与がないと Cortex Search の作成が失敗する）
+
+## App Runtime アプリ（`app/`）
+
+講師デモ用の「サポート対応ワークベンチ」（Next.js）。受講者のトライアルでは使わない（App Runtime はトライアルアカウントで使えない）。CX 版だけのもので、製造業版への反映は不要。
+
+- 前提: setup.sql と Part 1・2（`cx_semantic_view`、`cx_doc_search`、`parsed_docs`）の実行後に、`industries/cx/app_schema.sql` で `COWORK_CX_DB.APP` を作る
+- デプロイ先は `COWORK_CX_DB.APP.SUPPORT_WORKBENCH`（`app/app.yml`）。`cleanup.sql` の `DROP DATABASE COWORK_CX_DB` で一緒に消える
+- 業務ルール（優先度・フォロー期限・インシデント該当）は `app/lib/workbench/rules.ts` の純粋関数に置き、`app/__tests__/lib/workbench/` にテストを付ける。デザインの方針は `app/README.md` の Design brief に従う
+- 確認: `app/` で `npx vitest run` と `npm run build` を通す（`next dev` は型チェックをしない）
+- `documents.csv` の列や `parsed_docs` / `cx_doc_search` の列を変えたら、`app/lib/workbench/data.ts` の SQL も直す
+- デモデータの期間を変えたら、アプリの基準日（`MAX(inquiries.received_at)`）とデモの流れ（6/10 の `Q000624` など）を確認する

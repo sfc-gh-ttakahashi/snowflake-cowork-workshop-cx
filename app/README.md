@@ -17,10 +17,10 @@ CX 担当者が、問い合わせの優先順・顧客の状況・対応手順�
 | 領域 | 内容 |
 |---|---|
 | 左: キュー | 未対応の問い合わせを優先順に表示。絞り込み（すべて / CSAT 2 以下 / 要フォロー / インシデント該当） |
-| 中央: 対応 | 次にやること、顧客の状況（会員ランク・累計購入）、履歴、対応状況、返信文、担当者、メモ |
-| 右: 根拠 | 関連するインシデント報告書と、Cortex Search で引いた対応マニュアル・FAQ（返信文に挿入できる） |
+| 中央: 対応 | 次にやること、顧客の状況（会員ランク・累計購入）、履歴。返信フォーム（対応状況、返信文、担当者、メモ）は下部に固定 |
+| 右: 根拠 | 関連するインシデント報告書（本文つき。1 件目は展開）と、Cortex Search で引いた対応マニュアル・FAQ（返信文に挿入できる） |
 
-狭い画面では「キュー / 対応 / 根拠」の切り替えタブになります。
+広い画面では画面の高さに収め、ペインごとにスクロールします。狭い画面では「キュー / 対応 / 根拠」の切り替えタブになります。
 
 ## 業務ルール（`lib/workbench/rules.ts`）
 
@@ -30,7 +30,7 @@ CX 担当者が、問い合わせの優先順・顧客の状況・対応手順�
 
 ## データ
 
-- 読み取り（owner's rights）: `COWORK_CX_DB.ANALYTICS` の `inquiries`、`customers`、`orders`、`products`、`documents`、Cortex Search サービス `CX_DOC_SEARCH`
+- 読み取り（owner's rights）: `COWORK_CX_DB.ANALYTICS` の `inquiries`、`customers`、`orders`、`products`、`documents`、`parsed_docs`（インシデント本文）、Cortex Search サービス `CX_DOC_SEARCH`
 - 書き込み: `COWORK_CX_DB.APP.case_actions`（追記のみ。最新行がその問い合わせの状態）、`COWORK_CX_DB.APP.followups`（DDL は `industries/cx/app_schema.sql`）
 - 基準日は `MAX(inquiries.received_at)`。実行日ではなくデータの最終日を使う。
 
